@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Строки url здесь БЫТЬ НЕ ДОЛЖНО
+}
+
+model Trade {
+  id        String   @id @default(uuid())
+  userId    String   
+  day       Int
+  month     Int
+  year      Int
+  type      String   
+  asset     String   @default("XAU/USD") // <--- ДОБАВИЛИ ПОЛЕ ДЛЯ КОТИРОВКИ
+  lotSize   String
+  pnl       String
+  createdAt DateTime @default(now())
+
+  @@index([userId]) 
+}
